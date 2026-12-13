@@ -3,7 +3,7 @@ FROM $BUILD_FROM
 
 ARG BUILD_ARCH
 RUN set -euo pipefail \
-  && apk add --no-cache curl jq ca-certificates \
+  && apk add --no-cache curl jq ca-certificates python3 \
   && case "$BUILD_ARCH" in \
        aarch64) CARCH=arm64 ;; \
        amd64) CARCH=amd64 ;; \

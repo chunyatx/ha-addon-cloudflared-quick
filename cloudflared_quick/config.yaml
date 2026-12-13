@@ -1,5 +1,5 @@
 name: Cloudflared Quick Tunnel
-version: "1.0.0"
+version: "1.0.1"
 slug: cloudflared_quick
 description: Expose Home Assistant with a Cloudflare quick tunnel (trycloudflare.com). No Cloudflare account or domain required. URL changes when the add-on restarts.
 url: https://github.com/chunyatx/ha-addon-cloudflared-quick
@@ -9,7 +9,11 @@ arch:
 startup: application
 boot: auto
 init: false
+map:
+  - homeassistant_config:rw
 options:
   ha_url: http://homeassistant:8123
+  ensure_trusted_proxies: true
 schema:
   ha_url: url
+  ensure_trusted_proxies: bool
